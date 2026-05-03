@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TNPSC Mock Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; max-width: 800px; margin: auto; padding: 20px; }
+    .option { display:block; margin:10px 0; padding:10px; border:1px solid #ccc; cursor:pointer; }
+    button { padding:10px 20px; margin-top:20px; }
+    #timer { font-size:20px; font-weight:bold; color:red; }
+  </style>
+</head>
+<body>
+
+<h2>TNPSC Mock Test</h2>
+<div id="timer">03:00:00</div>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<button onclick="prevQuestion()">Previous</button>
+<button onclick="nextQuestion()">Next</button>
+<button onclick="submitTest()">Submit Test</button>
+
+<script>
+const questions = [
+{
+q:"Which Constitution inspired removal of SC judges?",
+options:["British","Canadian","United States","Australian"],
+answer:2
+},
+{
+q:"Power to extend jurisdiction of Supreme Court lies with?",
+options:["President","Parliament","CJI","Council of Ministers"],
+answer:1
+}
+];
+
+let current=0;
+let userAnswers = [];
+
+function loadQuestion(){
+document.getElementById("question").innerText =
+(current+1)+". "+questions[current].q;
+
+let html="";
+questions[current].options.forEach((opt,index)=>{
+html += `<label class='option'>
+<input type='radio' name='q'
+onclick='saveAnswer(${index})'
+${userAnswers[current]===index ? "checked":""}>
+ ${opt}
+</label>`;
+});
+document.getElementById("options").innerHTML=html;
+}
+
+function saveAnswer(ans){
+userAnswers[current]=ans;
+}
+
+function nextQuestion(){
+if(current < questions.length-1){
+current++;
+loadQuestion();
+}
+}
+
+function prevQuestion(){
+if(current>0){
+current--;
+loadQuestion();
+}
+}
+
+function submitTest(){
+let score=0;
+questions.forEach((q,i)=>{
+if(userAnswers[i]===q.answer) score+=1.5;
+});
+alert("Your score: "+score);
+}
+
+let time=10800;
+
+setInterval(()=>{
+if(time<=0){
+submitTest();
+}
+let h=Math.floor(time/3600);
+let m=Math.floor((time%3600)/60);
+let s=time%60;
+
+document.getElementById("timer").innerText =
+String(h).padStart(2,'0')+":"+
+String(m).padStart(2,'0')+":"+
+String(s).padStart(2,'0');
+
+time--;
+},1000);
+
+loadQuestion();
+</script>
+
+</body>
+</html>
